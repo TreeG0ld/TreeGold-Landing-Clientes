@@ -17,7 +17,9 @@ import { usePromo } from "@/lib/usePromo";
 
 export default function ProductDetail({ product }: { product: Product }) {
   const add = useSelection((s) => s.add);
-  const promo = usePromo();
+  // El 10% general no aplica a las piezas de Promociones (conservan su propio
+  // descuento).
+  const promo = usePromo() && !product.isPromo;
   const [active, setActive] = useState(0);
   const [size, setSize] = useState(product.sizes?.[0]);
   const [added, setAdded] = useState(false);
@@ -39,6 +41,7 @@ export default function ProductDetail({ product }: { product: Product }) {
       name: product.name,
       price: product.price,
       image: product.images[0],
+      isPromo: product.isPromo,
       size,
     });
     setAdded(true);

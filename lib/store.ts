@@ -13,6 +13,9 @@ export type SelectionItem = {
   tiers?: PriceTier[] | null;
   image: string;
   size?: string;
+  // Pieza de la sección Promociones: ya trae su descuento y no recibe el 10%
+  // general (lib/promo.ts).
+  isPromo?: boolean;
   qty: number;
   // Cantidad mínima por referencia (los balines del mayorista se venden desde
   // 12). Viaja con la pieza para que la regla se cumpla desde CUALQUIER botón

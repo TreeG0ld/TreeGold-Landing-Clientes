@@ -28,7 +28,7 @@ export default function PromoDiscountLines({
         <span>−{formatCOP(ahorro)}</span>
       </div>
       <p className="mt-2 text-[0.7rem] leading-snug text-secondary/80">
-        No aplica para compras a crédito (Addi o Sistecrédito).
+        {STOREWIDE_PROMO.exclusions}
       </p>
     </div>
   );

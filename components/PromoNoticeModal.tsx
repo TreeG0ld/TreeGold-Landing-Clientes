@@ -106,7 +106,7 @@ export default function PromoNoticeModal() {
           </p>
 
           <p className="relative mx-auto mt-4 max-w-[19rem] rounded-lg border border-primary/30 px-3 py-2 text-[0.8rem] font-medium leading-snug text-primary">
-            No aplica para compras a crédito (Addi o Sistecrédito).
+            {STOREWIDE_PROMO.exclusions}
           </p>
 
           <Link

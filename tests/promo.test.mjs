@@ -24,7 +24,12 @@ test("promo: 10% de descuento en pesos enteros", () => {
 });
 
 test("promo: currentPrice solo descuenta dentro de las fechas", () => {
-  assert.equal(currentPrice(100000, co("2026-11-20T10:00:00")), 100000);
-  assert.equal(currentPrice(100000, co("2026-11-28T10:00:00")), 90000);
-  assert.equal(currentPrice(100000, co("2026-12-10T10:00:00")), 100000);
+  assert.equal(currentPrice(100000, false, co("2026-11-20T10:00:00")), 100000);
+  assert.equal(currentPrice(100000, false, co("2026-11-28T10:00:00")), 90000);
+  assert.equal(currentPrice(100000, false, co("2026-12-10T10:00:00")), 100000);
+});
+
+test("promo: las piezas de la sección Promociones no reciben el 10%", () => {
+  assert.equal(currentPrice(100000, true, co("2026-11-28T10:00:00")), 100000);
+  assert.equal(currentPrice(100000, false, co("2026-11-28T10:00:00")), 90000);
 });

@@ -23,7 +23,9 @@ export default function ProductCard({
   index?: number;
 }) {
   const add = useSelection((s) => s.add);
-  const promo = usePromo();
+  // El 10% general no aplica a las piezas de Promociones: esas conservan su
+  // propio descuento (precio y precio original).
+  const promo = usePromo() && !product.isPromo;
   const { remaining, claim } = useAddCooldown();
 
   const handleAdd = (e: React.MouseEvent) => {
@@ -39,6 +41,7 @@ export default function ProductCard({
       name: product.name,
       price: product.price,
       image: product.images[0],
+      isPromo: product.isPromo,
       size: product.sizes?.[0],
     });
   };

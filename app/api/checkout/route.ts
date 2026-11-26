@@ -55,7 +55,7 @@ export async function POST(req: Request) {
 
     const products = await prisma.product.findMany({
       where: { slug: { in: items.map((i) => i.slug) }, isRetail: true },
-      select: { id: true, slug: true, name: true, size: true, images: true, retailPrice: true, stock: true },
+      select: { id: true, slug: true, name: true, size: true, images: true, retailPrice: true, isPromo: true, stock: true },
     });
     const bySlug = new Map(products.map((p) => [p.slug, p]));
 
@@ -83,7 +83,7 @@ export async function POST(req: Request) {
           // Con la promoción general vigente (lib/promo.ts) se cobra el precio
           // con descuento; el servidor decide por su propia hora, nunca por lo
           // que diga el navegador.
-          unitPrice: currentPrice(p.retailPrice),
+          unitPrice: currentPrice(p.retailPrice, p.isPromo),
         });
       }
     }

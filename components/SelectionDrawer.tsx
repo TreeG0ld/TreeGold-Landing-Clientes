@@ -24,10 +24,12 @@ export default function SelectionDrawer() {
   const items = stored.map((i) => ({
     ...i,
     listPrice: i.price,
-    price: promo ? promoPrice(i.price) : i.price,
+    price: promo && !i.isPromo ? promoPrice(i.price) : i.price,
   }));
   const total = items.reduce((n, i) => n + i.qty * i.price, 0);
   const listTotal = items.reduce((n, i) => n + i.qty * i.listPrice, 0);
+  // Hay descuento a mostrar solo si alguna pieza lo recibe (las de Promociones no).
+  const hayDescuento = listTotal > total;
 
   useEffect(() => {
     if (!isOpen) return;
@@ -141,10 +143,10 @@ export default function SelectionDrawer() {
                               </button>
                             </div>
                             <span className="flex flex-col items-end">
-                              <span className={`text-sm font-medium ${promo ? "text-accent" : ""}`}>
+                              <span className={`text-sm font-medium ${i.price !== i.listPrice ? "text-accent" : ""}`}>
                                 {formatCOP(i.price * i.qty)}
                               </span>
-                              {promo && (
+                              {i.price !== i.listPrice && (
                                 <span className="text-xs text-secondary/80 line-through decoration-destructive/40">
                                   {formatCOP(i.listPrice * i.qty)}
                                 </span>
@@ -158,7 +160,7 @@ export default function SelectionDrawer() {
                 </div>
 
                 <footer className="border-t border-border px-5 py-5">
-                  {promo && (
+                  {hayDescuento && (
                     <div className="mb-3">
                       <PromoDiscountLines list={listTotal} total={total} />
                     </div>

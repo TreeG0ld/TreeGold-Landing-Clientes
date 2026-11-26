@@ -15,6 +15,8 @@ export const STOREWIDE_PROMO = {
   endsAt: "2026-12-03T23:59:59.999-05:00",
   // Textos para mostrar, escritos aquí para que no se desfasen de las fechas.
   rangeLabel: "Del 25 de noviembre al 3 de diciembre",
+  // Aclaración que acompaña al descuento en el aviso, el carrito y el pago.
+  exclusions: "No aplica en la sección Promociones ni en compras a crédito (Addi o Sistecrédito).",
 } as const;
 
 const START_MS = Date.parse(STOREWIDE_PROMO.startsAt);
@@ -30,7 +32,16 @@ export function promoPrice(price: number): number {
   return Math.round(price * (1 - STOREWIDE_PROMO.percent / 100));
 }
 
-/** Precio que corresponde HOY: con descuento si la promo está vigente, si no el normal. */
-export function currentPrice(price: number, now: number = Date.now()): number {
-  return isPromoActive(now) ? promoPrice(price) : price;
+/**
+ * Precio que corresponde HOY: con descuento si la promo está vigente, si no el
+ * normal. Las piezas de la sección Promociones (`isPromo`) quedan fuera: ya
+ * traen su propio descuento (precio y precio original, se editan en /admin) y
+ * el 10% no se suma encima.
+ */
+export function currentPrice(
+  price: number,
+  isPromo: boolean = false,
+  now: number = Date.now()
+): number {
+  return isPromo || !isPromoActive(now) ? price : promoPrice(price);
 }

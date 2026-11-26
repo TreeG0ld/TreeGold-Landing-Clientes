@@ -26,10 +26,12 @@ export default function SelectionView() {
   const items = stored.map((i) => ({
     ...i,
     listPrice: i.price,
-    price: promo ? promoPrice(i.price) : i.price,
+    price: promo && !i.isPromo ? promoPrice(i.price) : i.price,
   }));
   const total = items.reduce((n, i) => n + i.qty * i.price, 0);
   const listTotal = items.reduce((n, i) => n + i.qty * i.listPrice, 0);
+  // Hay descuento a mostrar solo si alguna pieza lo recibe (las de Promociones no).
+  const hayDescuento = listTotal > total;
   const [mounted, setMounted] = useState(false);
   const [checkingOut, setCheckingOut] = useState(false);
   useEffect(() => setMounted(true), []);
@@ -140,10 +142,10 @@ export default function SelectionView() {
                       </button>
                     </div>
                     <span className="flex flex-col items-end">
-                      <span className={`font-medium ${promo ? "text-accent" : ""}`}>
+                      <span className={`font-medium ${i.price !== i.listPrice ? "text-accent" : ""}`}>
                         {formatCOP(i.price * i.qty)}
                       </span>
-                      {promo && (
+                      {i.price !== i.listPrice && (
                         <span className="text-xs text-secondary/80 line-through decoration-destructive/40">
                           {formatCOP(i.listPrice * i.qty)}
                         </span>
@@ -165,9 +167,9 @@ export default function SelectionView() {
                 <span>Piezas</span>
                 <span>{items.reduce((n, i) => n + i.qty, 0)}</span>
               </div>
-              {promo && <PromoDiscountLines list={listTotal} total={total} />}
+              {hayDescuento && <PromoDiscountLines list={listTotal} total={total} />}
               <div className="flex justify-between text-secondary">
-                <span>Subtotal{promo ? " con descuento" : ""}</span>
+                <span>Subtotal{hayDescuento ? " con descuento" : ""}</span>
                 <span>{formatCOP(total)}</span>
               </div>
               <div className="flex justify-between text-secondary">
@@ -190,7 +192,7 @@ export default function SelectionView() {
                 items={items}
                 onCancel={() => setCheckingOut(false)}
                 summary={
-                  promo
+                  hayDescuento
                     ? { list: listTotal, subtotal: total, shipping: shippingFor(total, site) }
                     : undefined
                 }
