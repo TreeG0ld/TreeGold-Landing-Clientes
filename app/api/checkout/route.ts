@@ -8,6 +8,7 @@ import { clientIp, rateLimitIp } from "@/lib/client-ip";
 import { validateCheckoutPayload, computeTotals } from "@/lib/checkout";
 import { createOrderReference, type OrderItemSnapshot } from "@/lib/orders";
 import { integritySignature, buildCheckoutUrl } from "@/lib/wompi";
+import { currentPrice } from "@/lib/promo";
 
 // Cada llamada crea un pedido PENDING en la base: el límite evita que alguien
 // la llene de pedidos basura. Un cliente real no pasa de un par de intentos.
@@ -79,7 +80,10 @@ export async function POST(req: Request) {
           size: p.size,
           image: p.images[0] ?? null,
           qty: item.qty,
-          unitPrice: p.retailPrice,
+          // Con la promoción general vigente (lib/promo.ts) se cobra el precio
+          // con descuento; el servidor decide por su propia hora, nunca por lo
+          // que diga el navegador.
+          unitPrice: currentPrice(p.retailPrice),
         });
       }
     }

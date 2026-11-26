@@ -14,10 +14,22 @@ import { buildSelectionLink } from "@/lib/whatsapp";
 import EmptyBagIcon from "@/components/EmptyBagIcon";
 import FreeShippingHint from "@/components/FreeShippingHint";
 import { shippingFor } from "@/lib/checkout";
+import PromoDiscountLines from "@/components/PromoDiscountLines";
+import { promoPrice } from "@/lib/promo";
+import { usePromo } from "@/lib/usePromo";
 
 export default function SelectionView() {
-  const { items, remove, setQty, clear } = useSelection();
+  const { items: stored, remove, setQty, clear } = useSelection();
+  // El carrito guarda el precio de lista; con la promoción vigente se muestra
+  // y se suma el precio con descuento (el mismo que cobra /api/checkout).
+  const promo = usePromo();
+  const items = stored.map((i) => ({
+    ...i,
+    listPrice: i.price,
+    price: promo ? promoPrice(i.price) : i.price,
+  }));
   const total = items.reduce((n, i) => n + i.qty * i.price, 0);
+  const listTotal = items.reduce((n, i) => n + i.qty * i.listPrice, 0);
   const [mounted, setMounted] = useState(false);
   const [checkingOut, setCheckingOut] = useState(false);
   useEffect(() => setMounted(true), []);
@@ -127,7 +139,16 @@ export default function SelectionView() {
                         <Plus className="h-4 w-4" />
                       </button>
                     </div>
-                    <span className="font-medium">{formatCOP(i.price * i.qty)}</span>
+                    <span className="flex flex-col items-end">
+                      <span className={`font-medium ${promo ? "text-accent" : ""}`}>
+                        {formatCOP(i.price * i.qty)}
+                      </span>
+                      {promo && (
+                        <span className="text-xs text-secondary/80 line-through decoration-destructive/40">
+                          {formatCOP(i.listPrice * i.qty)}
+                        </span>
+                      )}
+                    </span>
                   </div>
                 </div>
               </motion.li>
@@ -144,8 +165,9 @@ export default function SelectionView() {
                 <span>Piezas</span>
                 <span>{items.reduce((n, i) => n + i.qty, 0)}</span>
               </div>
+              {promo && <PromoDiscountLines list={listTotal} total={total} />}
               <div className="flex justify-between text-secondary">
-                <span>Subtotal</span>
+                <span>Subtotal{promo ? " con descuento" : ""}</span>
                 <span>{formatCOP(total)}</span>
               </div>
               <div className="flex justify-between text-secondary">
@@ -164,7 +186,15 @@ export default function SelectionView() {
             </div>
 
             {checkingOut ? (
-              <CheckoutForm items={items} onCancel={() => setCheckingOut(false)} />
+              <CheckoutForm
+                items={items}
+                onCancel={() => setCheckingOut(false)}
+                summary={
+                  promo
+                    ? { list: listTotal, subtotal: total, shipping: shippingFor(total, site) }
+                    : undefined
+                }
+              />
             ) : (
               <>
                 <button

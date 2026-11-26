@@ -6,6 +6,8 @@ import { ArrowLeft, Lock } from "lucide-react";
 import type { SelectionItem } from "@/lib/store";
 import { DEPARTAMENTOS, CHECKOUT_LIMITS } from "@/lib/checkout";
 import GlassSelect from "@/components/admin/GlassSelect";
+import PromoDiscountLines from "@/components/PromoDiscountLines";
+import { formatCOP } from "@/lib/format";
 
 const inputClass =
   "w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm outline-none transition-colors focus:border-accent";
@@ -17,9 +19,13 @@ const labelClass = "mb-1.5 block text-sm font-medium text-primary";
 export default function CheckoutForm({
   items,
   onCancel,
+  summary,
 }: {
   items: SelectionItem[];
   onCancel: () => void;
+  // Solo con la promoción vigente: lo que se va a pagar, desglosado, para que
+  // el descuento se vea también en el paso de pago.
+  summary?: { list: number; subtotal: number; shipping: number };
 }) {
   const id = useId();
   const [form, setForm] = useState({
@@ -211,6 +217,18 @@ export default function CheckoutForm({
         <p role="alert" className="text-sm text-destructive">
           {error}
         </p>
+      )}
+
+      {summary && (
+        <div className="space-y-2">
+          <PromoDiscountLines list={summary.list} total={summary.subtotal} />
+          <div className="flex items-baseline justify-between border-t border-border pt-3">
+            <span className="text-sm font-medium">Total a pagar</span>
+            <span className="font-serif text-2xl text-accent">
+              {formatCOP(summary.subtotal + summary.shipping)}
+            </span>
+          </div>
+        </div>
       )}
 
       <button type="submit" disabled={loading} className="btn-primary w-full disabled:opacity-60">
