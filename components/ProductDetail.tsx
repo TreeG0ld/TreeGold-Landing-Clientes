@@ -12,14 +12,9 @@ import { formatCOP } from "@/lib/format";
 import { buildProductLink } from "@/lib/whatsapp";
 import { flyToCart } from "@/lib/flyToCart";
 import { useAddCooldown } from "@/lib/useAddCooldown";
-import { promoPrice, STOREWIDE_PROMO } from "@/lib/promo";
-import { usePromo } from "@/lib/usePromo";
 
 export default function ProductDetail({ product }: { product: Product }) {
   const add = useSelection((s) => s.add);
-  // El 10% general no aplica a las piezas de Promociones (conservan su propio
-  // descuento).
-  const promo = usePromo() && !product.isPromo;
   const [active, setActive] = useState(0);
   const [size, setSize] = useState(product.sizes?.[0]);
   const [added, setAdded] = useState(false);
@@ -41,7 +36,6 @@ export default function ProductDetail({ product }: { product: Product }) {
       name: product.name,
       price: product.price,
       image: product.images[0],
-      isPromo: product.isPromo,
       size,
     });
     setAdded(true);
@@ -116,19 +110,9 @@ export default function ProductDetail({ product }: { product: Product }) {
             {[product.material, product.size].filter(Boolean).join(" · ")}
           </p>
           <h1 className="text-4xl md:text-5xl">{product.name}</h1>
-          <p className="mt-4 flex items-baseline gap-3 font-serif text-3xl text-accent">
-            {formatCOP(promo ? promoPrice(product.price) : product.price)}
-            {promo && (
-              <span className="font-sans text-base text-secondary/80 line-through decoration-destructive/40">
-                {formatCOP(product.price)}
-              </span>
-            )}
+          <p className="mt-4 font-serif text-3xl text-accent">
+            {formatCOP(product.price)}
           </p>
-          {promo && (
-            <p className="mt-1 text-sm font-medium text-red-700">
-              {STOREWIDE_PROMO.percent}% de descuento · {STOREWIDE_PROMO.rangeLabel.toLowerCase()}
-            </p>
-          )}
           <p className="mt-2 text-xs text-secondary/60">
             Precio referencial · confirmamos por WhatsApp
           </p>
@@ -176,7 +160,7 @@ export default function ProductDetail({ product }: { product: Product }) {
               )}
             </button>
             <a
-              href={buildProductLink(product.name, promo ? promoPrice(product.price) : product.price, product.slug)}
+              href={buildProductLink(product.name, product.price, product.slug)}
               target="_blank"
               rel="noopener noreferrer"
               className="flex flex-1 items-center justify-center gap-2 rounded-full border border-[#25D366] px-7 py-3.5 text-sm font-medium text-[#1c8a47] transition-all duration-300 ease-luxe hover:bg-[#25D366]/10 active:scale-[0.98]"

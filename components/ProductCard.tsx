@@ -9,8 +9,6 @@ import { useSelection } from "@/lib/store";
 import { formatCOP } from "@/lib/format";
 import { flyToCart } from "@/lib/flyToCart";
 import { useAddCooldown } from "@/lib/useAddCooldown";
-import { promoPrice, STOREWIDE_PROMO } from "@/lib/promo";
-import { usePromo } from "@/lib/usePromo";
 
 // "index" escalona la entrada (cascada): cada tarjeta espera su turno.
 // Se usa módulo 8 para que las filas de más abajo (que aparecen al hacer
@@ -23,9 +21,6 @@ export default function ProductCard({
   index?: number;
 }) {
   const add = useSelection((s) => s.add);
-  // El 10% general no aplica a las piezas de Promociones: esas conservan su
-  // propio descuento (precio y precio original).
-  const promo = usePromo() && !product.isPromo;
   const { remaining, claim } = useAddCooldown();
 
   const handleAdd = (e: React.MouseEvent) => {
@@ -41,7 +36,6 @@ export default function ProductCard({
       name: product.name,
       price: product.price,
       image: product.images[0],
-      isPromo: product.isPromo,
       size: product.sizes?.[0],
     });
   };
@@ -103,39 +97,26 @@ export default function ProductCard({
               {product.name}
             </h3>
             <div className="flex flex-col items-end">
-              <span
-                className={`shrink-0 text-sm font-medium ${promo ? "text-accent" : "text-secondary"}`}
-              >
-                {formatCOP(promo ? promoPrice(product.price) : product.price)}
+              <span className="shrink-0 text-sm font-medium text-secondary">
+                {formatCOP(product.price)}
               </span>
-              {promo ? (
-                // Con la promoción general, lo tachado es el precio de lista.
-                <span className="text-xs text-secondary/80 line-through decoration-destructive/40">
-                  {formatCOP(product.price)}
-                </span>
-              ) : (
-                product.isPromo && product.originalPrice && product.originalPrice > product.price && (
+              {product.isPromo && product.originalPrice && product.originalPrice > product.price && (
                 // /80 y no /50: con menos intensidad no llegaba al contraste
                 // mínimo (4,5:1) sobre el fondo crema de Promociones.
                 <span className="text-xs text-secondary/80 line-through decoration-destructive/40">
                   {formatCOP(product.originalPrice)}
                 </span>
-                )
               )}
             </div>
           </div>
           <p className="mt-1 text-xs uppercase tracking-wide text-secondary/80">
             {[product.material, product.size].filter(Boolean).join(" · ")}
-            {promo ? (
-              <span className="ml-2 font-semibold text-red-700">-{STOREWIDE_PROMO.percent}%</span>
-            ) : (
-              product.isPromo && product.originalPrice && product.originalPrice > product.price && (
+            {product.isPromo && product.originalPrice && product.originalPrice > product.price && (
               // red-700 y no `destructive` (red-600): este texto es chico y
               // sobre el fondo crema no alcanzaba el contraste mínimo.
               <span className="ml-2 font-semibold text-red-700">
                 -{Math.round((1 - product.price / product.originalPrice) * 100)}%
               </span>
-              )
             )}
           </p>
         </div>

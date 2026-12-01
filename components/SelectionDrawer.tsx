@@ -12,24 +12,10 @@ import { buildSelectionLink } from "@/lib/whatsapp";
 import { lockScroll } from "@/lib/scroll-lock";
 import EmptyBagIcon from "@/components/EmptyBagIcon";
 import FreeShippingHint from "@/components/FreeShippingHint";
-import PromoDiscountLines from "@/components/PromoDiscountLines";
-import { promoPrice } from "@/lib/promo";
-import { usePromo } from "@/lib/usePromo";
 
 export default function SelectionDrawer() {
-  const { items: stored, isOpen, close, remove, setQty } = useSelection();
-  // El carrito guarda el precio de lista; con la promoción vigente se muestra
-  // y se suma el precio con descuento (el mismo que cobra /api/checkout).
-  const promo = usePromo();
-  const items = stored.map((i) => ({
-    ...i,
-    listPrice: i.price,
-    price: promo && !i.isPromo ? promoPrice(i.price) : i.price,
-  }));
+  const { items, isOpen, close, remove, setQty } = useSelection();
   const total = items.reduce((n, i) => n + i.qty * i.price, 0);
-  const listTotal = items.reduce((n, i) => n + i.qty * i.listPrice, 0);
-  // Hay descuento a mostrar solo si alguna pieza lo recibe (las de Promociones no).
-  const hayDescuento = listTotal > total;
 
   useEffect(() => {
     if (!isOpen) return;
@@ -142,15 +128,8 @@ export default function SelectionDrawer() {
                                 <Plus className="h-4 w-4" />
                               </button>
                             </div>
-                            <span className="flex flex-col items-end">
-                              <span className={`text-sm font-medium ${i.price !== i.listPrice ? "text-accent" : ""}`}>
-                                {formatCOP(i.price * i.qty)}
-                              </span>
-                              {i.price !== i.listPrice && (
-                                <span className="text-xs text-secondary/80 line-through decoration-destructive/40">
-                                  {formatCOP(i.listPrice * i.qty)}
-                                </span>
-                              )}
+                            <span className="text-sm font-medium">
+                              {formatCOP(i.price * i.qty)}
                             </span>
                           </div>
                         </div>
@@ -160,11 +139,6 @@ export default function SelectionDrawer() {
                 </div>
 
                 <footer className="border-t border-border px-5 py-5">
-                  {hayDescuento && (
-                    <div className="mb-3">
-                      <PromoDiscountLines list={listTotal} total={total} />
-                    </div>
-                  )}
                   <div className="mb-1 flex items-center justify-between">
                     <span className="text-sm text-secondary">Total estimado</span>
                     <span className="font-serif text-2xl">{formatCOP(total)}</span>

@@ -20,7 +20,7 @@ const EXIT_MS = 750;
 // aviso incluso ANTES de que cargue el JavaScript.
 const CHECKBOX_ID = "aviso-pagos-aceptado";
 
-export default function PaymentMethodsModal({ onClosed }: { onClosed?: () => void }) {
+export default function PaymentMethodsModal() {
   // El aviso ya viene visible en el HTML del servidor y entra con animaciones
   // de CSS (.pm-backdrop-in / .pm-card-in en globals.css): se ve con el
   // primer pintado, sin esperar al JavaScript. `saliendo` cambia a las
@@ -42,14 +42,6 @@ export default function PaymentMethodsModal({ onClosed }: { onClosed?: () => voi
     acceptRef.current?.focus();
     return lockScroll();
   }, [saliendo]);
-
-  // Avisa cuando el aviso ya salió del todo (por el botón o porque se cerró
-  // antes de cargar el JavaScript): SiteChrome muestra entonces el de la
-  // promoción, para que no haya dos ventanas a la vez.
-  useEffect(() => {
-    if (!inDom) onClosed?.();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [inDom]);
 
   function accept() {
     if (saliendo) return;

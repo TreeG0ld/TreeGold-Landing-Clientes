@@ -1,13 +1,11 @@
 "use client";
 
-import { useState } from "react";
 import { usePathname } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import WhatsAppFAB from "@/components/WhatsAppFAB";
 import SelectionDrawer from "@/components/SelectionDrawer";
 import FlyToCart from "@/components/FlyToCart";
 import PaymentMethodsModal from "@/components/PaymentMethodsModal";
-import PromoNoticeModal from "@/components/PromoNoticeModal";
 import CookieNotice from "@/components/CookieNotice";
 
 // El panel /admin tiene su propia navegación (AdminNav) y no debe mostrar
@@ -25,7 +23,6 @@ export default function SiteChrome({
   footer: React.ReactNode;
 }) {
   const pathname = usePathname();
-  const [paymentsClosed, setPaymentsClosed] = useState(false);
   const isChromeless =
     pathname?.startsWith("/admin") || pathname?.startsWith("/mayoristas-");
 
@@ -41,9 +38,7 @@ export default function SiteChrome({
       <FlyToCart />
       {/* Solo en la tienda pública: el panel /admin y el catálogo mayorista
           quedan fuera por el `isChromeless` de arriba. */}
-      <PaymentMethodsModal onClosed={() => setPaymentsClosed(true)} />
-      {/* Promoción general: solo después del aviso de pagos, y solo vigente. */}
-      {paymentsClosed && <PromoNoticeModal />}
+      <PaymentMethodsModal />
       <CookieNotice />
     </>
   );

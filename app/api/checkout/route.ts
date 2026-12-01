@@ -8,7 +8,6 @@ import { clientIp, rateLimitIp } from "@/lib/client-ip";
 import { validateCheckoutPayload, computeTotals } from "@/lib/checkout";
 import { createOrderReference, type OrderItemSnapshot } from "@/lib/orders";
 import { integritySignature, buildCheckoutUrl } from "@/lib/wompi";
-import { currentPrice } from "@/lib/promo";
 
 // Cada llamada crea un pedido PENDING en la base: el límite evita que alguien
 // la llene de pedidos basura. Un cliente real no pasa de un par de intentos.
@@ -55,7 +54,7 @@ export async function POST(req: Request) {
 
     const products = await prisma.product.findMany({
       where: { slug: { in: items.map((i) => i.slug) }, isRetail: true },
-      select: { id: true, slug: true, name: true, size: true, images: true, retailPrice: true, isPromo: true, stock: true },
+      select: { id: true, slug: true, name: true, size: true, images: true, retailPrice: true, stock: true },
     });
     const bySlug = new Map(products.map((p) => [p.slug, p]));
 
@@ -80,10 +79,7 @@ export async function POST(req: Request) {
           size: p.size,
           image: p.images[0] ?? null,
           qty: item.qty,
-          // Con la promoción general vigente (lib/promo.ts) se cobra el precio
-          // con descuento; el servidor decide por su propia hora, nunca por lo
-          // que diga el navegador.
-          unitPrice: currentPrice(p.retailPrice, p.isPromo),
+          unitPrice: p.retailPrice,
         });
       }
     }
