@@ -25,10 +25,10 @@ const config: Config = {
         "surface-alt": "rgb(var(--color-surface-alt) / <alpha-value>)",
       },
       fontFamily: {
-        serif: ["var(--font-marcellus)", "Marcellus", "serif"],
-        sans: ["var(--font-jost)", "Jost", "system-ui", "sans-serif"],
-        prata: ["var(--font-prata)", "Prata", "serif"],
-        jakarta: ["var(--font-jakarta)", "Plus Jakarta Sans", "system-ui", "sans-serif"],
+        serif: ["var(--font-nunito)", "Nunito", "system-ui", "sans-serif"],
+        sans: ["var(--font-nunito)", "Nunito", "system-ui", "sans-serif"],
+        prata: ["var(--font-nunito)", "Nunito", "system-ui", "sans-serif"],
+        jakarta: ["var(--font-nunito)", "Nunito", "system-ui", "sans-serif"],
       },
       letterSpacing: {
         luxe: "0.18em",

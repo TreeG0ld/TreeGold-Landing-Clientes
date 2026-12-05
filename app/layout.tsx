@@ -1,40 +1,20 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { Cormorant_Garamond, Jost, Prata, Plus_Jakarta_Sans } from "next/font/google";
+import { Nunito } from "next/font/google";
 import "./globals.css";
 import { site } from "@/lib/site";
 import SiteChrome from "@/components/SiteChrome";
 import Footer from "@/components/Footer";
 import NoNativeDrag from "@/components/NoNativeDrag";
 
-// Marcellus solo existe en peso 400: los títulos toman su carácter de la
-// propia fuente, no del peso.
-const marcellus = Cormorant_Garamond({
+// Toda la tipografía del sitio es Nunito. Se carga una sola vez y las cuatro
+// variables (--font-marcellus/jost/prata/jakarta) apuntan a ella, así todas las
+// clases de Tailwind (font-serif, font-sans, font-prata, font-jakarta) y las
+// reglas de globals.css resuelven a Nunito sin tocar cada componente.
+const nunito = Nunito({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-marcellus",
-  display: "swap",
-});
-
-const jost = Jost({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-jost",
-  display: "swap",
-});
-
-// Opción 3: Tipografía boutique editorial para el catálogo mayorista
-const prata = Prata({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-prata",
-  display: "swap",
-});
-
-const plusJakartaSans = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-jakarta",
+  weight: ["300", "400", "500", "600", "700", "800"],
+  variable: "--font-nunito",
   display: "swap",
 });
 
@@ -170,7 +150,7 @@ export default function RootLayout({
   return (
     <html
       lang="es"
-      className={`${marcellus.variable} ${jost.variable} ${prata.variable} ${plusJakartaSans.variable}`}
+      className={nunito.variable}
       suppressHydrationWarning
     >
       <body className="min-h-dvh" suppressHydrationWarning>
