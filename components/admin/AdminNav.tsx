@@ -4,12 +4,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { LogOut, Package, Tags, Store } from "lucide-react";
+import { LogOut, Package, Tags, Store, ClipboardList } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
 
 const links = [
   { href: "/admin/productos", label: "Productos", icon: Package },
   { href: "/admin/categorias", label: "Categorías", icon: Tags },
+  { href: "/admin/pedidos", label: "Pedidos", icon: ClipboardList },
   { href: "/admin/mayoristas", label: "Mayoristas", icon: Store },
 ];
 

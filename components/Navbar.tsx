@@ -15,6 +15,7 @@ const links = [
   { href: "/", label: "Inicio" },
   { href: "/coleccion", label: "Categorías" },
   { href: "/promociones", label: "Promociones" },
+  { href: "/compras-mayoristas", label: "Compras mayoristas" },
   { href: "/historia", label: "Historia" },
   { href: "/contacto", label: "Contacto" },
 ];

@@ -187,7 +187,7 @@ html:has([data-admin-theme="dark"]) body {
 
   h1, h2, h3, h4 {
     font-family: var(--font-marcellus), serif;
-    font-weight: 400;
+    font-weight: 500;
     line-height: 1.05;
   }
 

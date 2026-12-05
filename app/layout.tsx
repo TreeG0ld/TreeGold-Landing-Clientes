@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { Marcellus, Jost, Prata, Plus_Jakarta_Sans } from "next/font/google";
+import { Cormorant_Garamond, Jost, Prata, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { site } from "@/lib/site";
 import SiteChrome from "@/components/SiteChrome";
@@ -9,9 +9,9 @@ import NoNativeDrag from "@/components/NoNativeDrag";
 
 // Marcellus solo existe en peso 400: los títulos toman su carácter de la
 // propia fuente, no del peso.
-const marcellus = Marcellus({
+const marcellus = Cormorant_Garamond({
   subsets: ["latin"],
-  weight: "400",
+  weight: ["400", "500", "600", "700"],
   variable: "--font-marcellus",
   display: "swap",
 });
@@ -106,7 +106,7 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = {
+export const viewport: Viewport = { 
   themeColor: "#1c1917",
   width: "device-width",
   initialScale: 1,

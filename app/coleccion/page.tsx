@@ -172,8 +172,9 @@ export default async function ColeccionPage({
           </>
         ) : (
           <p className="mx-auto mt-4 max-w-md text-secondary">
-            Piezas seleccionadas en oro laminado y plata 925. Guarda tus favoritas
-            y finaliza tu pedido por WhatsApp.
+            Nuestras joyas son en oro laminado 18k con 5 años de garantía y plata
+            ley 925. ¡Llegamos a todo destino! Agrega a tu carrito las joyas y
+            confirma tu pedido.
           </p>
         )}
       </header>
