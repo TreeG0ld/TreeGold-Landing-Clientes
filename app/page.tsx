@@ -4,7 +4,7 @@ import Hero from "@/components/Hero";
 import Reveal from "@/components/anim/Reveal";
 import ProductCard from "@/components/ProductCard";
 import PromoCta from "@/components/PromoCta";
-import CategoryCarousel from "@/components/CategoryCarousel";
+import CategoryRows from "@/components/CategoryRows";
 import ArtisanCarousel from "@/components/ArtisanCarousel";
 import { countPromos, getAllCategories, getFeatured, getPromos } from "@/lib/catalog";
 import { site } from "@/lib/site";
@@ -23,6 +23,29 @@ export default async function Home() {
   return (
     <>
       <Hero />
+
+      {/* Categorías: lo primero que ve el cliente después del banner. */}
+      <section className="mx-auto max-w-7xl px-5 pb-16 pt-12 md:px-8 md:pb-24 md:pt-16">
+        <Reveal childSelector=".rv" stagger={0.1}>
+          <div className="rv mb-8 flex flex-col gap-3 md:mb-10 md:flex-row md:items-end md:justify-between">
+            <div>
+              <p className="eyebrow mb-3">Nuestras colecciones</p>
+              <h2 className="text-4xl md:text-5xl">Encuentra tu pieza</h2>
+            </div>
+            <Link
+              href="/coleccion"
+              className="group inline-flex items-center gap-2 text-sm font-medium text-primary transition-colors hover:text-accent"
+            >
+              Ver todo
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </Link>
+          </div>
+
+          <div className="rv">
+            <CategoryRows categories={categories} />
+          </div>
+        </Reveal>
+      </section>
 
       {/* Promociones (se activan por producto desde /admin) */}
       {promos.length > 0 && (
@@ -54,29 +77,6 @@ export default async function Home() {
           </div>
         </section>
       )}
-
-      {/* Categorías */}
-      <section className="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-28">
-        <Reveal childSelector=".rv" stagger={0.12}>
-          <div className="rv mb-12 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-            <div>
-              <p className="eyebrow mb-3">Nuestras colecciones</p>
-              <h2 className="text-4xl md:text-5xl">Encuentra tu pieza</h2>
-            </div>
-            <Link
-              href="/coleccion"
-              className="group inline-flex items-center gap-2 text-sm font-medium text-primary transition-colors hover:text-accent"
-            >
-              Ver todo
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </Link>
-          </div>
-
-          <div className="rv">
-            <CategoryCarousel categories={categories} />
-          </div>
-        </Reveal>
-      </section>
 
       {/* Destacados */}
       <section className="bg-muted/40 py-20 md:py-28">
