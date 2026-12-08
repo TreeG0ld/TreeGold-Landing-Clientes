@@ -7,6 +7,7 @@ import { site } from "@/lib/site";
 import type { OrderItemSnapshot } from "@/lib/orders";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 import ShipButton from "@/components/admin/ShipButton";
+import ScrollFadeBox from "@/components/admin/ScrollFadeBox";
 
 export const dynamic = "force-dynamic";
 
@@ -126,7 +127,9 @@ export default async function PedidosAdminPage({ searchParams }: { searchParams:
         </p>
       )}
 
-      <div className="space-y-3">
+      {orders.length > 0 && (
+      <ScrollFadeBox className="max-h-[calc(100dvh-26rem)] min-h-72 overflow-auto rounded-2xl border border-border bg-surface p-3 md:p-4">
+        <div className="space-y-3">
         {orders.map((o) => {
           const items = o.items as OrderItemSnapshot[];
           const st = STATUS[o.status] ?? STATUS.PENDING;
@@ -142,7 +145,7 @@ export default async function PedidosAdminPage({ searchParams }: { searchParams:
             (o.shippingNotes ? ` (${o.shippingNotes})` : "");
 
           return (
-            <details key={o.id} className="group rounded-2xl border border-border bg-surface">
+            <details key={o.id} className="group rounded-2xl border border-border bg-surface-alt">
               <summary className="flex cursor-pointer list-none flex-wrap items-center gap-x-5 gap-y-2 p-4 md:px-5">
                 <div className="min-w-[9rem]">
                   <p className="text-sm text-primary">
@@ -225,7 +228,9 @@ export default async function PedidosAdminPage({ searchParams }: { searchParams:
             </details>
           );
         })}
-      </div>
+        </div>
+      </ScrollFadeBox>
+      )}
 
       {pages > 1 && (
         <div className="mt-6 flex items-center justify-center gap-4 text-sm text-secondary">
